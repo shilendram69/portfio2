@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shilendra Shilendra — Portfolio</title>
+    <meta name="description" content="Portfolio of Shilendra Shilendra — Web Developer, B.Tech CSE (3rd Year)." />
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --muted: #9aa4b2;
+            --accent: #7c5cff;
+            --accent-light: #9d8aff;
+            --glass: rgba(255, 255, 255, 0.04);
+            --radius: 14px;
+            --max-width: 1100px;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            transition: all 0.3s ease;
+        }
+
+        /* Light mode variables */
+        .light-mode {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --muted: #64748b;
+            --accent: #4f46e5;
+            --accent-light: #6366f1;
+            --glass: rgba(0, 0, 0, 0.04);
+            color: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: linear-gradient(180deg, #071029 0%, #0b1220 100%);
+            color: #e6eef8;
+            scroll-behavior: smooth;
+        }
+
+        body.light-mode {
+            background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%);
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 40px auto;
+            padding: 28px;
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        header {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 18px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid rgba(255, 255, 255, 0.06);
+            background: linear-gradient(135deg, var(--accent), #00c2ff);
+            display: grid;
+            place-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .intro h1 {
+            margin: 0;
+            font-size: 28px;
+            position: relative;
+        }
+
+        .intro h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #00c2ff);
+            border-radius: 2px;
+        }
+
+        .intro p {
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        /* Typing animation */
+        .typing-text {
+            border-right: 2px solid var(--accent);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: var(--accent)
+            }
+        }
+
+        .actions {
+            margin-left: auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 92, 255, 0.2);
+        }
+
+        .btn.primary {
+            background: linear-gradient(90deg, var(--accent), #00c2ff);
+            border: none;
+            color: #061226;
+        }
+
+        .btn.primary:hover {
+            background: linear-gradient(90deg, #6b4dff, #00b3ff);
+        }
+
+        nav {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), #00c2ff);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            background: var(--glass);
+            color: var(--accent-light);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+            margin-top: 26px;
+        }
+
+        /* LEFT COLUMN */
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 18px;
+            border-radius: var(--radius);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 6px 30px rgba(2, 6, 23, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(2, 6, 23, 0.8);
+        }
+
+        body.light-mode .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9));
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        section h2 {
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        section h2 i {
+            color: var(--accent);
+        }
+
+        .about p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* Enhanced Skills */
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .skill-name {
+            font-weight: 600;
+        }
+
+        .skill-percent {
+            color: var(--accent);
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        body.light-mode .skill-bar {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #00c2ff);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        .chip {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 10px;
+            border-radius: 12px;
+            color: var(--muted);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .chip:hover {
+            transform: translateY(-3px);
+            background: rgba(124, 92, 255, 0.15);
+            color: var(--accent-light);
+        }
+
+        body.light-mode .chip {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        /* Projects */
+        .projects-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .project {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project:hover {
+            background: linear-gradient(180deg, rgba(124, 92, 255, 0.1), transparent);
+            transform: translateX(5px);
+        }
+
+        .project .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .project .open {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .project .open:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* RIGHT COLUMN */
+        .contact .field {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+        }
+
+        input,
+        textarea {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            color: inherit;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.2);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        /* Form validation styles */
+        .field.error input,
+        .field.error textarea {
+            border-color: #ef4444;
+        }
+
+        .field.success input,
+        .field.success textarea {
+            border-color: #10b981;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .field.error .error-message {
+            display: block;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .socials a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--muted);
+            transition: all 0.3s ease;
+        }
+
+        .socials a:hover {
+            background: rgba(124, 92, 255, 0.1);
+            color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        body.light-mode .socials a {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        footer {
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 10px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        body.light-mode footer {
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Responsive */
+        @media (max-width:980px) {
+            main {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media (max-width:768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .actions {
+                margin-left: 0;
+                margin-top: 20px;
+            }
+
+            .intro h1::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn .6s ease both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* Project modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(2, 6, 23, 0.8);
+            z-index: 40;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-card {
+            width: min(880px, 95%);
+            background: linear-gradient(180deg, #071226, #07172a);
+            padding: 24px;
+            border-radius: 16px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.light-mode .modal-card {
+            background: linear-gradient(180deg, #ffffff, #f8fafc);
+        }
+
+        .modal h3 {
+            margin-top: 0;
+            color: var(--accent);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 24px;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        /* Project images in modal */
+        .project-images {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .project-image {
+            min-width: 200px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--card);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Project links */
+        .project-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .project-link {
+            padding: 8px 16px;
+            background: rgba(124, 92, 255, 0.1);
+            color: var(--accent);
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99;
+            box-shadow: 0 4px 15px rgba(124, 92, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background: var(--accent-light);
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="avatar fade-in">
+                <img src="rrr.jpg" alt="Shilendra Photo">
+            </div>
+            <div class="intro fade-in">
+                <h1>Shilendra Shilendra</h1>
+                <p class="typing-text">Web Developer | B.Tech CSE (3rd Year)</p>
+                <p style="margin-top:10px;" class="muted">I build accessible, responsive websites using modern HTML, CSS
+                    and JavaScript. Currently learning backend to become a full-stack developer.</p>
+                <nav>
+                    <a href="#about"><i class="fas fa-user"></i> About</a>
+                    <a href="#skills"><i class="fas fa-code"></i> Skills</a>
+                    <a href="#projects"><i class="fas fa-project-diagram"></i> Projects</a>
+                    <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+                </nav>
+            </div>
+
+            <div class="actions">
+                <button class="btn" onclick="downloadResume()"><i class="fas fa-download"></i> Resume</button>
+                <button class="btn primary" onclick="document.getElementById('contact-name').focus()"><i
+                        class="fas fa-briefcase"></i> Hire Me</button>
+            </div>
+        </header>
+
+        <main>
+            <div>
+                <section id="about" class="card about fade-in">
+                    <h2><i class="fas fa-user"></i> About Me</h2>
+                    <p>
+                        Hi — I'm <strong>Shilendra</strong>. I'm a 3rd year B.Tech CSE student and a front-end developer
+                        focused on building performant, accessible web interfaces. I enjoy converting designs into
+                        clean, maintainable code and learning backend systems to expand into full-stack development.
+                    </p>
+                    <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="chip"><i class="fas fa-map-marker-alt"></i> India</span>
+                        <span class="chip"><i class="fas fa-graduation-cap"></i> B.Tech CSE</span>
+                        <span class="chip"><i class="fas fa-code"></i> Frontend Developer</span>
+                    </div>
+                </section>
+
+                <section id="skills" class="card fade-in" style="margin-top:14px">
+                    <h2><i class="fas fa-code"></i> Skills</h2>
+                    <div class="skills-container">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">HTML/CSS</span>
+                                <span class="skill-percent">1000%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">JavaScript</span>
+                                <span class="skill-percent">100%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">react.js</span>
+                                <span class="skill-percent">35%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">SQL</span>
+                                <span class="skill-percent">20%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="70"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <h3 style="font-size: 1rem; margin-bottom: 8px;">Learning:</h3>
+                        <div class="skills">
+                            <span class="chip">React</span>
+                            <span class="chip">Node.js</span>
+                            <span class="chip">Express</span>
+                            <span class="chip">MongoDB</span>
+                            <span class="chip">Git</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="projects" class="card fade-in" style="margin-top:14px">
+                    <h2><i class="fas fa-project-diagram"></i> Selected Projects</h2>
+                    <div class="projects-list" style="margin-top:12px">
+
+                        <div class="project" onclick="openModal('login')">
+                            <div class="meta">
+                                <strong><i class="fas fa-sign-in-alt"></i> Login System</strong>
+                                <button class="open">View Details <i class="fas fa-external-link-alt"></i></button>
+                            </div>
+                            <p>Secure login form with client-side validation and clean UX built using HTML, CSS and
+                                JavaScript.</p>
+                            <div style="display: flex; gap: 8px; margin-top: 5px;">
+                                <span class="chip" style="font-size: 0.8rem; padding: 4px 8px;">HTML</span>
+                                <span class="chip" style="font-size: 0.8rem; padding: 4px 8px;">CSS</span>
+                                <span class="chip" style="font-size: 0.8rem; padding: 4px 8px;">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <div class="project" onclick="openModal('college')">
+                            <div class="meta">
+                                <strong><i class="fas fa-university"></i> College Management</strong>
+                                <button class="open">View Details <i class="fas fa-external-link-alt"></i></button>
+                            </div>
+                            <p>Frontend UI for a college management system to manage students, courses and basic
+                                reports.</p>
+                            <div style="display: flex; gap: 8px; margin-top: 5px;">
+                                <span class="chip" style="font-size: 0.8rem; padding: 4px 8px;">HTML</span>
+                                <span class="chip" style="font-size: 0.8rem; padding: 4px 8px;">CSS</span>
+                                <span class="chip" style="font-size: 0.8rem; padding: 4px 8px;">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <div class="project" onclick="openModal('portfolio')">
+                            <div class="meta">
+                                <strong><i class="fas fa-laptop-code"></i> Portfolio Website</strong>
+                                <button class="open">View Details <i class="fas fa-external-link-alt"></i></button>
+                            </div>
+                            <p>Responsive portfolio built to showcase projects, contact and downloadable resume.</p>
+                            <div style="display: flex; gap: 8px; margin-top: 5px;">
+                                <span class="chip" style="font-size: 0.8rem; padding: 4px 8px;">HTML</span>
+                                <span class="chip" style="font-size: 0.8rem; padding: 4px 8px;">CSS</span>
+                                <span class="chip" style="font-size: 0.8rem; padding: 4px 8px;">JavaScript</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+            <aside>
+                <div class="card contact fade-in">
+                    <h2><i class="fas fa-envelope"></i> Contact</h2>
+                    <form id="contact-form" onsubmit="return handleSubmit(event)">
+                        <div class="field" id="name-field">
+                            <label for="contact-name">Name</label>
+                            <input id="contact-name" name="name" required placeholder="Your name">
+                            <div class="error-message" id="name-error">Please enter your name</div>
+                        </div>
+                        <div class="field" id="email-field">
+                            <label for="contact-email">Email</label>
+                            <input id="contact-email" name="email" type="email" required placeholder="you@mail.com">
+                            <div class="error-message" id="email-error">Please enter a valid email</div>
+                        </div>
+                        <div class="field" id="message-field">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" required
+                                placeholder="How can I help?"></textarea>
+                            <div class="error-message" id="message-error">Please enter your message</div>
+                        </div>
+                        <div style="display:flex;gap:10px">
+                            <button class="btn primary" type="submit" id="submit-btn">
+                                <span id="submit-text">Send Message</span>
+                                <span id="submit-loading" class="loading" style="display: none;"></span>
+                            </button>
+                            <button type="button" class="btn" onclick="prefill()">Prefill (demo)</button>
+                        </div>
+                    </form>
+
+                    <div style="margin-top:14px">
+                        <div class="socials">
+                            <a href="#" target="https://github.com/shilendram69"><i class="fab fa-github"></i>
+                                GitHub</a>
+                            <a href="#" target="https://www.linkedin.com/in/shilendra-shilendra-0a6734305/"><i
+                                    class="fab fa-linkedin"></i> LinkedIn</a>
+                            <a href="#" target="_blank"><i class="fab fa-twitter"></i> Twitter</a>
+                        </div>
+                        <p style="margin-top:12px;color:var(--muted)"><i class="fas fa-envelope"></i> Email: <a
+                                href="mailto:shilendram69@mail.com">shilendram69@mail.com</a></p>
+                        <p style="margin-top:8px;color:var(--muted)"><i class="fas fa-phone"></i> Phone: <a
+                                href="tel:+911234567890">+91 7817914853</a></p>
+                    </div>
+                </div>
+
+                <div class="card fade-in" style="margin-top:14px">
+                    <h2><i class="fas fa-link"></i> Quick Links</h2>
+                    <ul style="color:var(--muted);line-height:1.8">
+                        <li><a style="color:var(--muted);text-decoration:none" href="#projects" class="quick-link"><i
+                                    class="fas fa-chevron-right"></i> See Projects</a></li>
+                        <li><a style="color:var(--muted);text-decoration:none" href="#contact" class="quick-link"><i
+                                    class="fas fa-chevron-right"></i> Contact Me</a></li>
+                        <li><a style="color:var(--muted);text-decoration:none" href="#" onclick="downloadResume()"
+                                class="quick-link"><i class="fas fa-chevron-right"></i> Download Resume</a></li>
+                        <li><a style="color:var(--muted);text-decoration:none" href="#" onclick="viewCertificates()"
+                                class="quick-link"><i class="fas fa-chevron-right"></i> View Certificates</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+
+        <footer>
+            © 2025 Shilendra — Built with ❤️ • <span style="color:var(--muted)">Made using HTML, CSS &
+                JavaScript</span>
+        </footer>
+    </div>
+
+    <!-- PROJECT MODAL -->
+    <div id="modal" class="modal" role="dialog" aria-hidden="true">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('light-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .quick-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Animate skill bars on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillBars = entry.target.querySelectorAll('.skill-progress');
+                    skillBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width + '%';
+                        }, 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe skills section
+        const skillsSection = document.getElementById('skills');
+        if (skillsSection) {
+            observer.observe(skillsSection);
+        }
+
+        // Enhanced resume download
+        function downloadResume() {
+            // Show loading state
+            const btn = event.target.closest('.btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+            btn.disabled = true;
+
+            // Simulate download delay
+            setTimeout(() => {
+                const resume = `SHILENDRA 
+====================
+
+CONTACT
+-------
+Email: shilendram69@mail.com
+Phone: +91 7817914853
+Location: India
+
+EDUCATION
+---------
+B.Tech in Computer Science & Engineering (3rd Year)
+Expected Graduation: 2027
+
+SKILLS
+------
+• Frontend: HTML, CSS, JavaScript, Responsive Design
+• Programming: Java, SQL
+• Tools: Git, VS Code, 
+• Learning: React, Node.js, Express, MongoDB
+
+PROJECTS
+--------
+1. Login System
+   - Secure login form with client-side validation
+   - Clean UX with responsive design
+
+2. College Management System (Frontend)
+   - UI for managing students, courses, and reports
+   - Responsive SPA mockup
+
+3. Portfolio Website
+   - Responsive portfolio with contact form
+   - Interactive elements and animations
+
+CERTIFICATIONS
+--------------
+• Web Development Fundamentals
+• JavaScript Basics
+• Java Programming
+
+AVAILABILITY
+------------
+Available for freelance projects and internships.
+
+REFERENCES
+----------
+Available upon request.`;
+
+                const blob = new Blob([resume], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Shilendra_Resume.txt';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+
+                // Reset button
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+
+                // Show success message
+                showNotification('Resume downloaded successfully!');
+            }, 1000);
+        }
+
+        // Enhanced contact form with validation
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const submitLoading = document.getElementById('submit-loading');
+
+        // Form validation
+        function validateField(fieldId, errorId, validator) {
+            const field = document.getElementById(fieldId);
+            const error = document.getElementById(errorId);
+            const fieldContainer = field.closest('.field');
+
+            if (validator(field.value)) {
+                fieldContainer.classList.remove('error');
+                fieldContainer.classList.add('success');
+                return true;
+            } else {
+                fieldContainer.classList.add('error');
+                fieldContainer.classList.remove('success');
+                return false;
+            }
+        }
+
+        function validateName(name) {
+            return name.trim().length >= 2;
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validateMessage(message) {
+            return message.trim().length >= 10;
+        }
+
+        // Real-time validation
+        document.getElementById('contact-name').addEventListener('blur', () => {
+            validateField('contact-name', 'name-error', validateName);
+        });
+
+        document.getElementById('contact-email').addEventListener('blur', () => {
+            validateField('contact-email', 'email-error', validateEmail);
+        });
+
+        document.getElementById('contact-message').addEventListener('blur', () => {
+            validateField('contact-message', 'message-error', validateMessage);
+        });
+
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            // Validate all fields
+            const isNameValid = validateField('contact-name', 'name-error', validateName);
+            const isEmailValid = validateField('contact-email', 'email-error', validateEmail);
+            const isMessageValid = validateField('contact-message', 'message-error', validateMessage);
+
+            if (!isNameValid || !isEmailValid || !isMessageValid) {
+                showNotification('Please fix the errors in the form', 'error');
+                return false;
+            }
+
+            // Show loading state
+            submitText.style.display = 'none';
+            submitLoading.style.display = 'inline-block';
+            submitBtn.disabled = true;
+
+            const form = e.target;
+            const data = {
+                name: form.name.value.trim(),
+                email: form.email.value.trim(),
+                message: form.message.value.trim(),
+                timestamp: new Date().toISOString()
+            };
+
+            // Simulate API call
+            setTimeout(() => {
+                // Reset form
+                form.reset();
+
+                // Reset button state
+                submitText.style.display = 'inline';
+                submitLoading.style.display = 'none';
+                submitBtn.disabled = false;
+
+                // Remove success classes
+                document.querySelectorAll('.field').forEach(field => {
+                    field.classList.remove('success');
+                });
+
+                // Show success message
+                showNotification(`Thanks ${data.name}! Your message has been sent. I'll get back to you soon.`);
+
+                // Log to console (for demo)
+                console.log('Contact form submitted:', data);
+            }, 1500);
+
+            return false;
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: ${type === 'error' ? '#ef4444' : '#10b981'};
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1000;
+        animation: slideUp 0.3s ease;
+      `;
+
+            notification.innerHTML = `
+        <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
+        <span style="margin-left: 8px;">${message}</span>
+      `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideDown 0.3s ease';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // Add CSS for notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+      @keyframes slideUp {
+        from { transform: translate(-50%, 100%); opacity: 0; }
+        to { transform: translate(-50%, 0); opacity: 1; }
+      }
+      @keyframes slideDown {
+        from { transform: translate(-50%, 0); opacity: 1; }
+        to { transform: translate(-50%, 100%); opacity: 0; }
+      }
+    `;
+        document.head.appendChild(style);
+
+        function prefill() {
+            document.getElementById('contact-name').value = 'Rahul Kumar';
+            document.getElementById('contact-email').value = 'rahul@example.com';
+            document.getElementById('contact-message').value = 'Hi Shilendra, I would like to discuss a project opportunity with you. Could we schedule a call next week?';
+
+            // Validate the prefilled fields
+            validateField('contact-name', 'name-error', validateName);
+            validateField('contact-email', 'email-error', validateEmail);
+            validateField('contact-message', 'message-error', validateMessage);
+
+            showNotification('Form prefilled with demo data', 'info');
+        }
+
+        // Enhanced project modal
+        const projects = {
+            login: {
+                title: 'Login System',
+                body: `
+          <div class="project-images">
+            <div class="project-image"><img src="https://via.placeholder.com/400x250/7c5cff/ffffff?text=Login+Page" alt="Login Page"></div>
+            <div class="project-image"><img src="https://via.placeholder.com/400x250/00c2ff/ffffff?text=Validation" alt="Form Validation"></div>
+            <div class="project-image"><img src="https://via.placeholder.com/400x250/9d8aff/ffffff?text=Responsive" alt="Responsive Design"></div>
+          </div>
+          <p>A secure and user-friendly login system with client-side validation, responsive design, and smooth animations.</p>
+          <h4>Features:</h4>
+          <ul>
+            <li>Email and password validation</li>
+            <li>Show/hide password toggle</li>
+            <li>Remember me functionality</li>
+            <li>Error handling with user-friendly messages</li>
+            <li>Fully responsive design</li>
+          </ul>
+          <p><strong>Tech Stack:</strong> HTML5, CSS3, JavaScript (ES6+)</p>
+          <div class="project-links">
+            <a href="#" class="project-link" target="https://shilendram69.github.io/collage-web-site/"><i class="fab fa-github"></i> View Code</a>
+            <a href="#" class="project-link" target="https://shilendram69.github.io/collage-web-site/"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        `
+            },
+            college: {
+                title: 'College Management System (Frontend)',
+                body: `
+          <div class="project-images">
+            <div class="project-image"><img src="https://via.placeholder.com/400x250/7c5cff/ffffff?text=Dashboard" alt="Dashboard"></div>
+            <div class="project-image"><img src="https://via.placeholder.com/400x250/00c2ff/ffffff?text=Student+List" alt="Student Management"></div>
+            <div class="project-image"><img src="https://via.placeholder.com/400x250/9d8aff/ffffff?text=Course+Page" alt="Course Management"></div>
+          </div>
+          <p>A comprehensive frontend interface for college management with multiple modules for different user roles.</p>
+          <h4>Features:</h4>
+          <ul>
+            <li>Student management (add, edit, delete)</li>
+            <li>Course catalog and enrollment</li>
+            <li>Faculty dashboard</li>
+            <li>Grade management system</li>
+            <li>Reports and analytics</li>
+          </ul>
+          <p><strong>Tech Stack:</strong> HTMl, CSS, JavaScript, React.js </p>
+          <div class="project-links">
+            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> View Code</a>
+            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        `
+            },
+            portfolio: {
+                title: 'Portfolio Website',
+                body: `
+          <div class="project-images">
+            <div class="project-image"><img src="https://via.placeholder.com/400x250/7c5cff/ffffff?text=Homepage" alt="Homepage"></div>
+            <div class="project-image"><img src="https://via.placeholder.com/400x250/00c2ff/ffffff?text=Projects" alt="Projects Section"></div>
+            <div class="project-image"><img src="https://via.placeholder.com/400x250/9d8aff/ffffff?text=Contact+Form" alt="Contact Form"></div>
+          </div>
+          <p>This fully responsive portfolio website showcases my projects, skills, and contact information with interactive elements.</p>
+          <h4>Features:</h4>
+          <ul>
+            <li>Dark/light mode toggle</li>
+            <li>Interactive skill bars with animations</li>
+            <li>Project modals with detailed information</li>
+            <li>Form validation and submission</li>
+            <li>Smooth scrolling and animations</li>
+            <li>Responsive design for all devices</li>
+          </ul>
+          <p><strong>Tech Stack:</strong> HTML5, CSS3, JavaScript (ES6+), Font Awesome icons</p>
+          <div class="project-links">
+            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> View Code</a>
+          </div>
+        `
+            }
+        }
+
+        // Make project cards clickable
+        document.querySelectorAll('.project').forEach(project => {
+            project.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('open')) {
+                    const projectId = project.querySelector('.open').dataset.project ||
+                        project.querySelector('strong').textContent.toLowerCase().includes('login') ? 'login' :
+                        project.querySelector('strong').textContent.toLowerCase().includes('college') ? 'college' : 'portfolio';
+                    openModal(projectId);
+                }
+            });
+        });
+
+        document.querySelectorAll('.open').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = btn.dataset.project;
+                openModal(id);
+            });
+        });
+
+        function openModal(id) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            content.innerHTML = `<h3>${projects[id].title}</h3>${projects[id].body}`;
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click and ESC key
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // View certificates function
+        function viewCertificates() {
+            showNotification('Certificate viewing feature is under development!', 'info');
+        }
+
+        // Initialize skill bars with 0 width
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.skill-progress').forEach(bar => {
+                bar.style.width = '0%';
+            });
+        });
+    </script>
+</body>
+
+</html>
